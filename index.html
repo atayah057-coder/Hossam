@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>ليالي - ساحة المدينة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/ui.css" />
+</head>
+<body>
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- الواجهة فوق اللعبة -->
+  <div class="hud" dir="ltr">
+    <!-- أعلى اليسار: بطاقة اللاعب -->
+    <div class="player-card" dir="rtl">
+      <div class="avatar-ring">ي</div>
+      <div class="player-meta">
+        <div class="player-top">
+          <span id="playerName">يوسف</span>
+          <span class="lvl-pill">مستوى <b id="playerLevel">12</b></span>
+        </div>
+        <div class="currencies">
+          <span class="curr coin">● <b id="playerCoins">25,400</b></span>
+          <span class="curr gem">◆ <b id="playerGems">350</b></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- أعلى الوسط: اسم المكان -->
+    <div class="location-pill" dir="rtl">
+      <span>📍</span>
+      <span id="locationName">ساحة المدينة - كافيه ليالي</span>
+    </div>
+
+    <!-- أعلى اليمين: النظام -->
+    <div class="top-actions" dir="rtl">
+      <button class="circle-btn" data-toast="المتجر المميز (المرحلة 4)"><span>💎</span><small>المميز</small></button>
+      <button class="circle-btn" data-toast="الإعدادات (المرحلة 3)"><span>⚙️</span><small>الإعدادات</small></button>
+      <button class="circle-btn" data-toast="البريد (المرحلة 5)"><span>✉️</span><small>البريد</small></button>
+    </div>
+
+    <!-- أسفل اليسار: الشات -->
+    <form id="chatForm" class="chat-bar" dir="rtl" autocomplete="off">
+      <input id="chatInput" type="text" maxlength="90" placeholder="اكتب رسالة هنا..." />
+      <button type="button" class="icon-btn" id="waveBtn" title="تحية">👋</button>
+      <button type="submit" class="send-btn">إرسال</button>
+    </form>
+
+    <!-- أسفل اليمين: قائمة اللعب -->
+    <nav class="bottom-nav" dir="rtl">
+      <button class="nav-btn" data-toast="الحركات (المرحلة 4)"><span>🕺</span><small>الحركات</small></button>
+      <button class="nav-btn" data-toast="المتجر (المرحلة 4)"><span>🛍️</span><small>المتجر</small></button>
+      <button class="nav-btn" data-toast="الحقيبة (المرحلة 4)"><span>🎒</span><small>الحقيبة</small></button>
+      <button class="nav-btn" data-toast="الأصدقاء (المرحلة 5)"><span>👥</span><small>الأصدقاء</small></button>
+      <button class="nav-btn" data-toast="المهام (المرحلة 4)"><span>📋</span><small>المهام</small></button>
+      <button class="nav-btn" data-toast="الخريطة (المرحلة 4)"><span>🗺️</span><small>الخريطة</small></button>
+    </nav>
+  </div>
+
+  <div id="toast" class="toast" dir="rtl"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/network.js"></script>
+  <script src="js/engine.js"></script>
+</body>
+</html>
